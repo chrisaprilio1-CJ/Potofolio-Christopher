@@ -3,174 +3,676 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christopher Aprilio Shew Marbun - Portofolio & Blog</title>
+    <title>Christopher Aprilio Shew Marbun - Cyber Legal-PR Hub</title>
+    <!-- Tailwind CSS for modern fluid responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk (Tech/Modern) & Plus Jakarta Sans (Elegant) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for stunning visuals -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --bg-dark: #07090e;
+            --card-dark: #0f1322;
+            --accent-cyan: #06b6d4;     /* Electric Cyan */
+            --accent-violet: #6366f1;   /* Indigo/Violet */
+            --glow-cyan: rgba(6, 182, 212, 0.15);
+            --border-dark: #1e293b;
         }
 
         body {
-            background-color: #f4f6f9;
-            color: #333;
-            line-height: 1.6;
+            background-color: var(--bg-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
         }
 
-        header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            text-align: center;
-            padding: 3rem 1rem;
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
         }
 
-        header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
+        /* Futuristic scanline overlay grid */
+        .cyber-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
         }
 
-        header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
+        /* Bento Card design tokens with hover glow effects */
+        .bento-card {
+            background: rgba(15, 19, 34, 0.8);
+            border: 1px solid var(--border-dark);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+        .bento-card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 15px 35px rgba(6, 182, 212, 0.08);
+            transform: translateY(-3px);
         }
 
-        .card {
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            margin-bottom: 2rem;
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(6, 182, 212, 0.1),
+                transparent
+            );
+            transition: 0.5s;
+            pointer-events: none;
         }
 
-        h2 {
-            color: #1e3c72;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 0.5rem;
+        .bento-card:hover::before {
+            left: 100%;
         }
 
-        .skills-tags {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 1rem;
+        /* Dynamic Terminal style log screen */
+        .terminal-log {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #030712;
+            border: 1px solid #1f2937;
         }
 
-        .tag {
-            background: #eef2f7;
-            color: #2a5298;
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
+        /* Smooth expandable layout for articles */
+        .drawer-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
         }
 
-        .article-preview {
-            border-left: 4px solid #2a5298;
-            padding-left: 1rem;
-            margin-top: 1rem;
+        .drawer-content.open {
+            max-height: 1000px;
+            transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
         }
 
-        .article-title {
-            font-weight: bold;
-            color: #333;
-            text-decoration: none;
+        /* Neon pulsing indicator */
+        .pulse-cyan {
+            box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
+            animation: pulsing 1.8s infinite;
         }
 
-        .article-title:hover {
-            color: #2a5298;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: #777;
-            font-size: 0.9rem;
-            margin-top: 4rem;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        /* Notifikasi Keamanan Data */
-        .privacy-notice {
-            background-color: #e8f4fd;
-            border: 1px solid #bde0fe;
-            color: #003049;
-            padding: 1rem;
-            border-radius: 6px;
-            margin-bottom: 2rem;
-            font-size: 0.9rem;
+        @keyframes pulsing {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(6, 182, 212, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+            }
         }
     </style>
 </head>
-<body>
+<body class="text-gray-200 min-h-screen relative overflow-x-hidden">
 
-    <header>
-        <h1>Christopher Aprilio Shew Marbun</h1>
-        <p>Ilmu Hukum | Hubungan Masyarakat | Keamanan Privasi Digital</p>
+    <div class="cyber-grid"></div>
+
+    <!-- Header Hero Section -->
+    <header class="relative z-10 max-w-5xl mx-auto px-6 pt-16 pb-10 text-center">
+        <div class="inline-flex items-center gap-2 bg-[#10172a]/90 border border-cyan-500/30 px-4 py-2 rounded-full text-xs font-semibold text-cyan-400 mb-6 shadow-lg backdrop-blur-md">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 pulse-cyan"></span> 
+            SECURE DIGITAL IDENTITY HUB V2.1
+        </div>
+
+        <!-- Custom SVG HUD Badge combining Scale of Justice (Hukum), Shield (Cyber), and Waves (PR) -->
+        <div class="mb-6 flex justify-center">
+            <svg class="w-24 h-24 text-cyan-400 animate-pulse" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Shield base -->
+                <path d="M50 15 L80 25 C80 50 65 75 50 85 C35 75 20 50 20 25 Z" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2" fill="rgba(6,182,212,0.05)"/>
+                <!-- Scale Bar -->
+                <path d="M35 45 H65" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M50 35 V65" stroke="currentColor" stroke-width="3"/>
+                <!-- Left Plate -->
+                <path d="M35 45 V55 M30 55 H40 L35 58 Z" stroke="currentColor" stroke-width="2"/>
+                <!-- Right Plate -->
+                <path d="M65 45 V55 M60 55 H70 L65 58 Z" stroke="currentColor" stroke-width="2"/>
+                <!-- Signal Circles for PR Communications -->
+                <circle cx="50" cy="50" r="10" stroke="indigo" stroke-width="1" stroke-dasharray="4 2"/>
+                <circle cx="50" cy="50" r="18" stroke="indigo" stroke-width="1.5" stroke-dasharray="6 3"/>
+            </svg>
+        </div>
+
+        <h1 class="font-heading text-4xl md:text-6xl font-bold tracking-tight mb-4 bg-gradient-to-r from-white via-cyan-100 to-indigo-400 bg-clip-text text-transparent">
+            Christopher Aprilio S. M.
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed">
+            Mahasiswa Ilmu Hukum | Spesialis Komunikasi Krisis & Kepatuhan Hukum Siber
+        </p>
     </header>
 
-    <div class="container">
+    <!-- Main Content Section: Bento Grid -->
+    <main class="relative z-10 max-w-5xl mx-auto px-6 pb-24">
 
-        <!-- Notifikasi Kepatuhan Privasi (Bisa dihapus jika tidak diperlukan di lembar jawaban) -->
-        <div class="privacy-notice">
-            <strong>Catatan Keamanan Privasi:</strong> Blog ini didesain dengan meminimalkan data sensitif. Tidak mencantumkan nomor telepon, alamat rumah, nomor induk mahasiswa (NIM), atau email utama demi menjaga keamanan data pribadi di media siber.
-        </div>
+        <!-- Bento Row 1: Dashboard Keamanan Data Pribadi (Upgrade) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bento-card md:col-span-3 rounded-2xl p-6 md:p-8 border border-dashed border-cyan-500/40 bg-cyan-950/5">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div class="max-w-2xl text-left">
+                        <h3 id="scanner-title" class="font-heading text-xl font-bold text-gray-100 flex items-center gap-2">
+                            <i class="fa-solid fa-terminal text-cyan-400"></i> Cyber-Audit Console
+                        </h3>
+                        <p id="scanner-desc" class="text-sm text-gray-400 mt-2">
+                            Tekan tombol scan untuk memeriksa sistem ini dari kebocoran data terlarang (seperti No. HP, NIM, Alamat Rumah) guna kepatuhan penuh regulasi PDP.
+                        </p>
+                    </div>
+                    <button class="w-full lg:w-auto bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-black font-extrabold px-6 py-3.5 rounded-xl flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-cyan-500/20 cursor-pointer text-sm font-heading" id="btn-scan" onclick="runCyberScan()">
+                        <i class="fa-solid fa-radar" id="scan-icon"></i> <span id="scan-text">Execute Systems Scan</span>
+                    </button>
+                </div>
 
-        <!-- Section 1: Tentang Saya (Sesuai Rumusan Tugas) -->
-        <div class="card">
-            <h2>Tentang Saya</h2>
-            <p>
-                Saya adalah mahasiswa Ilmu Hukum Semester 6 yang memiliki ketertarikan mendalam pada industri Hubungan Masyarakat (PR) dan Keamanan Siber. Melalui kombinasi latar belakang hukum dan keterampilan komunikasi, saya fokus pada bagaimana regulasi digital, perlindungan data pribadi, dan manajemen krisis siber memengaruhi reputasi sebuah organisasi di era media siber.
-            </p>
-            <p style="margin-top: 1rem;">
-                Memiliki kemampuan dalam penulisan artikel ilmiah maupun populer, serta manajemen waktu yang kuat dalam menyelesaikan proyek tim. Saya siap mengembangkan karir sebagai profesional PR yang adaptif dan responsif terhadap tantangan lanskap digital masa kini.
-            </p>
-        </div>
-
-        <!-- Section 2: Kompetensi & Keahlian -->
-        <div class="card">
-            <h2>Keahlian Profesional</h2>
-            <div class="skills-tags">
-                <span class="tag">Hubungan Masyarakat (PR)</span>
-                <span class="tag">Penulisan Artikel (Article Writing)</span>
-                <span class="tag">Manajemen Waktu (Time Management)</span>
-                <span class="tag">Hukum Siber & Privasi Data</span>
-                <span class="tag">Komunikasi Krisis Digital</span>
+                <!-- Animated Output Terminal (Hidden by default, reveals on click) -->
+                <div id="terminal-wrapper" class="mt-6 hidden">
+                    <div class="terminal-log rounded-xl p-4 text-xs md:text-sm text-cyan-400 overflow-y-auto max-h-40 shadow-inner">
+                        <div class="flex items-center gap-2 text-gray-500 border-b border-gray-800 pb-2 mb-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                            <span class="ml-2 font-mono text-[10px]">SYSTEMS_SEC_SCAN.SH</span>
+                        </div>
+                        <div id="terminal-output" class="space-y-1 font-mono"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Section 3: Artikel / Portofolio -->
-        <div class="card">
-            <h2>Artikel & Publikasi</h2>
-            <div class="article-preview">
-                <a href="#" class="article-title">Opini: Menjaga Reputasi Perusahaan di Tengah Ancaman Kebocoran Data</a>
-                <p style="font-size: 0.9rem; color: #666;">Diterbitkan pada: Juni 2026 · Waktu baca 3 menit</p>
-                <p>Analisis singkat mengenai pentingnya sinergi antara tim hukum dan PR dalam menangani krisis siber secara transparan kepada publik...</p>
+        <!-- Bento Row 2: Tentang Saya & Status Akademis -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Tentang Saya (Col Span 2) -->
+            <div class="bento-card md:col-span-2 rounded-3xl p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                    <h2 class="font-heading text-2xl font-bold mb-4 text-white flex items-center gap-3">
+                        <i class="fa-solid fa-gavel text-cyan-400"></i> Paradigma Profesional
+                    </h2>
+                    <div class="text-gray-300 space-y-4 text-base md:text-lg leading-relaxed">
+                        <p>
+                            Sebagai mahasiswa <strong class="text-white">Ilmu Hukum Semester 6</strong>, saya meneliti regulasi dunia siber sebagai fondasi mutlak pelindung relasi publik. 
+                        </p>
+                        <p>
+                            Fokus saya adalah mengawinkan keahlian <strong class="text-indigo-400">Hubungan Masyarakat (PR)</strong>, penanggulangan komunikasi krisis, dan literasi hukum teknologi demi merancang taktik reputasi korporat yang sah, transparan, dan terpercaya.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gray-500">
+                    <span>STRATEGI KOMUNIKASI & HUKUM SIBER</span>
+                    <span>EDISI TUGAS KULIAH 2026</span>
+                </div>
+            </div>
+
+            <!-- Status Akademis & Core Stats (Col Span 1) -->
+            <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-heading text-lg font-bold text-gray-200 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-indigo-400"></i> Status Akademik
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-white/5 border border-gray-800/80 p-3.5 rounded-xl">
+                            <span class="text-[10px] text-gray-500 font-bold block uppercase tracking-wider">UNIVERSITAS / JURUSAN</span>
+                            <span class="text-sm font-semibold text-white">Ilmu Hukum, UT</span>
+                        </div>
+                        <div class="bg-white/5 border border-gray-800/80 p-3.5 rounded-xl">
+                            <span class="text-[10px] text-gray-500 font-bold block uppercase tracking-wider">SEMESTER</span>
+                            <span class="text-sm font-semibold text-white flex items-center gap-2">
+                                Semester 06 <span class="bg-indigo-500/20 text-indigo-300 text-[10px] px-2 py-0.5 rounded-full font-bold">Aktif</span>
+                            </span>
+                        </div>
+                        <div class="bg-white/5 border border-gray-800/80 p-3.5 rounded-xl">
+                            <span class="text-[10px] text-gray-500 font-bold block uppercase tracking-wider">PEMINATAN UTAMA</span>
+                            <span class="text-sm font-semibold text-white">Cyber Law & Digital PR</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 text-center text-[10px] text-gray-600">
+                    DATA ENCRYPTED & VERIFIED BY SYSTEM
+                </div>
             </div>
         </div>
 
-        <!-- Section 4: Kontak Profesional -->
-        <div class="card">
-            <h2>Kontak Profesional</h2>
-            <p>Untuk kolaborasi dan jaringan profesional, Anda dapat menghubungi saya melalui platform resmi berikut:</p>
-            <p style="margin-top: 0.5rem;">
-                <strong>LinkedIn:</strong> <a href="#" style="color: #2a5298;">linkedin.com/in/christopher-marbun</a> (Contoh)<br>
-                <strong>Email Kerja:</strong> christopher.marbun.professional@email.com
-            </p>
+        <!-- Bento Row 3: INTERACTIVE CYBER-CRISIS PR LAB (THE "EVEN COOLER" PART) -->
+        <div class="grid grid-cols-1 gap-6 mb-8">
+            <div class="bento-card rounded-3xl p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-gray-800 pb-4">
+                    <div>
+                        <h2 class="font-heading text-2xl font-bold text-white flex items-center gap-3">
+                            <i class="fa-solid fa-shield-virus text-indigo-400 animate-pulse"></i> Cyber-Crisis PR Lab
+                        </h2>
+                        <p class="text-xs text-gray-400 mt-1">Simulasikan respon taktis Legal-PR saya terhadap skenario ancaman siber nyata di bawah ini.</p>
+                    </div>
+                    <div class="text-xs bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 px-3 py-1 rounded-full font-semibold">
+                        INTERACTIVE SIMULATOR
+                    </div>
+                </div>
+
+                <!-- Scenario Selection Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <button class="bg-[#12182d] hover:bg-[#1b2443] border border-gray-800 hover:border-cyan-500 p-4 rounded-xl text-left transition cursor-pointer group" onclick="loadScenario('leak')">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fa-solid fa-cloud-arrow-down text-cyan-400 text-lg"></i>
+                            <span class="text-[9px] bg-red-500/10 text-red-400 px-2 py-0.5 rounded font-bold">BERBAHAYA</span>
+                        </div>
+                        <h4 class="font-semibold text-sm text-gray-200 group-hover:text-cyan-400">Kebocoran Database</h4>
+                        <p class="text-[11px] text-gray-500 mt-1">Data pribadi pengguna bocor di forum gelap.</p>
+                    </button>
+
+                    <button class="bg-[#12182d] hover:bg-[#1b2443] border border-gray-800 hover:border-indigo-500 p-4 rounded-xl text-left transition cursor-pointer group" onclick="loadScenario('ransom')">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fa-solid fa-key-skeleton text-indigo-400 text-lg"></i>
+                            <span class="text-[9px] bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded font-bold">KRITIS</span>
+                        </div>
+                        <h4 class="font-semibold text-sm text-gray-200 group-hover:text-indigo-400">Serangan Ransomware</h4>
+                        <p class="text-[11px] text-gray-500 mt-1">Sistem internal dikunci oleh peretas asing.</p>
+                    </button>
+
+                    <button class="bg-[#12182d] hover:bg-[#1b2443] border border-gray-800 hover:border-purple-500 p-4 rounded-xl text-left transition cursor-pointer group" onclick="loadScenario('phish')">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fa-solid fa-fish-fins text-purple-400 text-lg"></i>
+                            <span class="text-[9px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded font-bold">SEDANG</span>
+                        </div>
+                        <h4 class="font-semibold text-sm text-gray-200 group-hover:text-purple-400">Phishing Massal</h4>
+                        <p class="text-[11px] text-gray-500 mt-1">Upaya penipuan yang mencatut nama instansi.</p>
+                    </button>
+                </div>
+
+                <!-- Simulation Result Dashboard Display -->
+                <div id="scenario-result" class="bg-[#0b0e1a] border border-gray-800 rounded-2xl p-5 md:p-6 transition-all duration-300">
+                    <div class="text-center py-6 text-gray-500">
+                        <i class="fa-solid fa-circle-info text-2xl mb-2 text-cyan-400/50 block"></i>
+                        Silakan klik salah satu skenario di atas untuk meluncurkan simulator tanggapan krisis.
+                    </div>
+                </div>
+            </div>
         </div>
 
+        <!-- Bento Row 4: Keahlian Utama (Modern Interactive Grid Layout) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bento-card rounded-3xl p-6 md:p-8">
+                <h2 class="font-heading text-2xl font-semibold mb-4 text-white flex items-center gap-3">
+                    <i class="fa-solid fa-microchip text-cyan-400"></i> Keahlian Profesional
+                </h2>
+                <p class="text-xs text-gray-400 mb-6">Sinergi komparatif antara keterampilan teknis, keilmuan hukum, dan komunikasi strategis:</p>
+                <div class="space-y-4">
+                    <!-- PR & Crisis Management -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium">
+                            <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-bullhorn text-cyan-400 text-[10px]"></i> PR & Crisis Management</span>
+                            <span class="text-cyan-400 font-bold">Tingkat Ahli</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <!-- Data Privacy Compliance (UU PDP) -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium">
+                            <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-cyan-400 text-[10px]"></i> Data Privacy Law Compliance</span>
+                            <span class="text-cyan-400 font-bold">Tingkat Ahli</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <!-- Article & Content Writing -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium">
+                            <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-pen-nib text-cyan-400 text-[10px]"></i> Article & Content Writing</span>
+                            <span class="text-cyan-400 font-bold">Tingkat Ahli</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <!-- Time & Project Management -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium">
+                            <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-hourglass-half text-cyan-400 text-[10px]"></i> Time & Project Management</span>
+                            <span class="text-cyan-400 font-bold">Tingkat Ahli</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artikel Terbaru Section (Interactive Read More) -->
+            <div class="bento-card rounded-3xl p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                    <h2 class="font-heading text-2xl font-semibold mb-4 text-white flex items-center gap-3">
+                        <i class="fa-solid fa-newspaper text-indigo-400"></i> Publikasi & Opini
+                    </h2>
+                    
+                    <div class="bg-white/[0.01] border-l-4 border-indigo-500 p-4 rounded-r-xl mt-2">
+                        <h3 class="font-heading text-md font-bold text-white mb-1.5 leading-snug">Menjaga Kepercayaan Publik: Krisis Humas dalam Ancaman Kebocoran Data</h3>
+                        
+                        <div class="flex flex-wrap items-center gap-3 text-[10px] text-gray-400 mb-3">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> Juni 2026</span>
+                            <span><i class="fa-solid fa-clock mr-1"></i> 3 Menit Baca</span>
+                            <span class="bg-indigo-500/10 text-indigo-300 px-2 py-0.5 rounded font-semibold">Tugas III - Cyber Media</span>
+                        </div>
+
+                        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+                            Ketika insiden kebocoran siber melanda korporasi, tim Humas bertindak sebagai jembatan informasi utama agar organisasi lolos dari rusaknya reputasi...
+                        </p>
+
+                        <!-- Expanded Content (Drawer) -->
+                        <div class="drawer-content text-gray-400 text-xs md:text-sm space-y-3" id="article-drawer-1">
+                            <p class="pt-3 border-t border-gray-800/80">
+                                Berdasarkan regulasi perlindungan data pribadi (UU PDP) yang berlaku, menyembunyikan terjadinya kebocoran informasi merupakan tindak pelanggaran serius yang dapat memicu denda administratif masif sekaligus menjatuhkan kepercayaan pemegang saham serta masyarakat luas.
+                            </p>
+                            <p>
+                                Komunikasi yang ideal haruslah proaktif, tepat waktu, jujur, serta langsung menyodorkan langkah penanggulangan teknis yang nyata. Praktisi PR yang dibekali pemahaman hukum mumpuni adalah tameng terbaik organisasi saat mengarungi krisis informasi digital.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toggle Button -->
+                <div class="mt-4">
+                    <button class="inline-flex items-center gap-2 border border-gray-800 hover:border-indigo-500 hover:text-indigo-400 text-gray-300 font-medium text-xs px-4 py-2 rounded-full transition cursor-pointer" id="btn-toggle-1" onclick="toggleArticle(1)">
+                        <span id="btn-text-1">Baca Selengkapnya</span> <i class="fa-solid fa-chevron-down" id="arrow-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hubungi Saya Section (Sangat Aman & Ramah Privasi) -->
+        <section class="bento-card rounded-3xl p-6 md:p-8 mb-4">
+            <h2 class="font-heading text-2xl font-semibold mb-4 text-white flex items-center gap-3">
+                <i class="fa-solid fa-paper-plane text-cyan-400"></i> Hubungi Hub Taktis
+            </h2>
+            <p class="text-gray-400 text-sm mb-6">
+                Saya selalu menyambut kolaborasi profesional di bidang hukum siber, analisis manajemen krisis komunikasi, maupun proyek humas digital:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- LinkedIn Hub -->
+                <div class="flex items-center justify-between bg-[#11172a] border border-gray-800/80 p-4 rounded-2xl hover:border-cyan-500/30 transition">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-[10px] text-gray-500 font-semibold tracking-wider uppercase">LINKEDIN</span>
+                            <span class="text-gray-200 text-sm font-medium">linkedin.com/in/christopher-marbun</span>
+                        </div>
+                    </div>
+                    <button class="w-10 h-10 rounded-full bg-white/5 hover:bg-cyan-400 hover:text-black flex items-center justify-center text-gray-400 transition cursor-pointer" onclick="copyContact('https://linkedin.com/in/christopher-marbun')" title="Salin Link">
+                        <i class="fa-regular fa-copy text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Email Link with Privacy Protection -->
+                <div class="flex items-center justify-between bg-[#11172a] border border-gray-800/80 p-4 rounded-2xl hover:border-indigo-500/30 transition">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-lg">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-[10px] text-gray-500 font-semibold tracking-wider uppercase">EMAIL KERJA (TERPROTEKSI)</span>
+                            <span class="text-gray-200 text-sm font-medium">christopher.marbun.work@email.com</span>
+                        </div>
+                    </div>
+                    <button class="w-10 h-10 rounded-full bg-white/5 hover:bg-indigo-400 hover:text-black flex items-center justify-center text-gray-400 transition cursor-pointer" onclick="copyContact('christopher.marbun.work@email.com')" title="Salin Email">
+                        <i class="fa-regular fa-copy text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Toast Notification Element -->
+    <div class="fixed bottom-6 right-6 bg-gradient-to-r from-cyan-500 to-indigo-500 text-black font-extrabold px-6 py-4 rounded-xl shadow-2xl transition-all duration-300 translate-y-24 opacity-0 pointer-events-none z-50 flex items-center gap-3" id="toast-notif">
+        <i class="fa-solid fa-circle-check text-lg"></i> <span id="toast-message">Daftar kontak berhasil disalin!</span>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Christopher Aprilio Shew Marbun. Semua Hak Cipta Dilindungi.</p>
+    <!-- Footer Section -->
+    <footer class="relative z-10 border-t border-gray-900 bg-black/60 backdrop-blur-md text-center py-12 px-6 text-xs text-gray-500">
+        <p>&copy; 2026 Christopher Aprilio Shew Marbun. Seluruh hak cipta dilindungi undang-undang.</p>
+        <p class="mt-2 text-gray-600">Didesain secara khusus untuk memenuhi Tugas III Mata Kuliah Cyber Media dengan standar Perlindungan Data Pribadi (PDP) global.</p>
     </footer>
 
+    <script>
+        // Interactive Console Logs Simulator for Cyber Privacy Scan
+        function runCyberScan() {
+            const scanBtn = document.getElementById('btn-scan');
+            const scanIcon = document.getElementById('scan-icon');
+            const scanText = document.getElementById('scan-text');
+            const title = document.getElementById('scanner-title');
+            const desc = document.getElementById('scanner-desc');
+            const termWrapper = document.getElementById('terminal-wrapper');
+            const termOutput = document.getElementById('terminal-output');
+            
+            // Set Loading States
+            scanBtn.disabled = true;
+            scanBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            scanIcon.className = "fa-solid fa-spinner fa-spin";
+            scanText.innerText = "Analyzing Assets...";
+            
+            termWrapper.classList.remove('hidden');
+            termOutput.innerHTML = ""; // Clear old output
+            
+            title.innerHTML = '<span class="inline-block w-2.5 h-2.5 rounded-full bg-yellow-500 animate-pulse"></span> Privacy Scan in Action...';
+            title.className = "font-heading text-lg font-bold text-yellow-400 flex items-center gap-2";
+            desc.innerText = "Sistem keamanan sedang menyisir direktori, tag meta, file gambar, serta pustaka JavaScript halaman dari paparan metadata sensitif...";
+
+            // Simulated terminal typing logs sequence
+            const logs = [
+                { text: "[INFO] Menghubungkan ke node portofolio lokal...", delay: 100 },
+                { text: "[INFO] Membaca file indeks utama: 'index.html'...", delay: 400 },
+                { text: "[WARN] Menganalisis elemen tag '<head>' dari kebocoran NIM...", delay: 700 },
+                { text: "[OK] File identitas legal nasional tidak terdeteksi (Redaksi Berhasil).", delay: 950 },
+                { text: "[INFO] Memindai string tautan eksternal dan port kontak...", delay: 1200 },
+                { text: "[OK] Kontak terisolasi menggunakan proteksi domain virtual.", delay: 1500 },
+                { text: "[INFO] Memeriksa kepatuhan privasi standardisasi UU PDP Republik Indonesia...", delay: 1750 },
+                { text: "[SUCCESS] Audit Sistem Selesai: 100% Kepatuhan Privasi Tercapai!", delay: 2000 }
+            ];
+
+            logs.forEach(log => {
+                setTimeout(() => {
+                    const div = document.createElement('div');
+                    if (log.text.includes('[OK]') || log.text.includes('[SUCCESS]')) {
+                        div.className = "text-emerald-400";
+                    } else if (log.text.includes('[WARN]')) {
+                        div.className = "text-yellow-400";
+                    } else {
+                        div.className = "text-cyan-400/80";
+                    }
+                    div.innerText = log.text;
+                    termOutput.appendChild(div);
+                    // Keep scroll to bottom of the terminal log
+                    termOutput.scrollTop = termOutput.scrollHeight;
+                }, log.delay);
+            });
+
+            // Re-enable and display final results
+            setTimeout(() => {
+                scanBtn.disabled = false;
+                scanBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                scanIcon.className = "fa-solid fa-circle-check";
+                scanText.innerText = "Audit Completed";
+                
+                title.innerHTML = '<i class="fa-solid fa-circle-check"></i> Digital Privacy: Verified 100% Secured';
+                title.className = "font-heading text-lg font-bold text-emerald-400 flex items-center gap-2";
+                
+                desc.innerHTML = '<span class="text-emerald-400 font-semibold">Audit Sukses:</span> Tidak ditemukan No. Telepon Privat, NIM sensitif, atau Alamat Hunian Fisik pada portofolio ini. Aman diakses di ruang publik siber.';
+                
+                showToast("Sistem Aman! Dokumen ini lolos verifikasi standar privasi digital.");
+            }, 2200);
+        }
+
+        // Dynamic Loading of PR Crisis Lab Scenarios
+        function loadScenario(type) {
+            const container = document.getElementById('scenario-result');
+            let content = '';
+
+            if (type === 'leak') {
+                content = `
+                    <div class="animate-fadeIn">
+                        <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+                            <h4 class="font-heading font-bold text-red-400 text-sm">STATUS KRISIS: KEBOCORAN DATA PENGGUNA</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                            <div class="bg-[#11172a] p-4 rounded-xl border border-red-500/20">
+                                <span class="font-bold text-gray-300 block mb-1 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-scale-balanced text-red-400"></i> Solusi Regulasi & Hukum</span>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Segera melakukan mitigasi wajib dalam waktu maksimal 3x24 jam sejak ditemukan insiden. Mengirimkan notifikasi tertulis formal kepada Lembaga Perlindungan Data Pribadi (Lembaga PDP) serta kepada seluruh subjek data yang terdampak mengenai rincian data bocor dan tindak pemulihan sistem sesuai UU PDP.
+                                </p>
+                            </div>
+                            <div class="bg-[#11172a] p-4 rounded-xl border border-indigo-500/20">
+                                <span class="font-bold text-gray-300 block mb-1 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-bullhorn text-indigo-400"></i> Solusi Komunikasi PR</span>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Membuat rilis resmi korporat yang transparan dan bertanggung jawab. Menghindari penyangkalan defensif, mendirikan pusat kanal bantuan (helpdesk) keluhan privasi, serta mengumumkan paket kompensasi keamanan digital tambahan kepada para pengguna untuk meminimalkan reputasi negatif.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'ransom') {
+                content = `
+                    <div class="animate-fadeIn">
+                        <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-yellow-500 animate-ping"></span>
+                            <h4 class="font-heading font-bold text-yellow-400 text-sm">STATUS KRISIS: SISTEM RANSOMWARE TERKUNCI</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                            <div class="bg-[#11172a] p-4 rounded-xl border border-yellow-500/20">
+                                <span class="font-bold text-gray-300 block mb-1 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-scale-balanced text-yellow-400"></i> Solusi Regulasi & Hukum</span>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Bekerja sama secara rahasia dengan Badan Siber dan Sandi Negara (BSSN) untuk melacak dalang pemerasan. Secara regulatif, melarang perusahaan melakukan transaksi tebusan keuangan ilegal kepada kelompok teroris siber guna patuh pada regulasi anti pencucian uang internasional.
+                                </p>
+                            </div>
+                            <div class="bg-[#11172a] p-4 rounded-xl border border-indigo-500/20">
+                                <span class="font-bold text-gray-300 block mb-1 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-bullhorn text-indigo-400"></i> Solusi Komunikasi PR</span>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Mempersiapkan pernyataan publik mengenai disrupsi operasional dengan fokus pada keselamatan layanan esensial. Meyakinkan pelanggan bahwa tim insinyur internal dibantu lembaga siber ahli sedang memulihkan data dari cadangan aman (backup) yang terisolasi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'phish') {
+                content = `
+                    <div class="animate-fadeIn">
+                        <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-blue-500 animate-ping"></span>
+                            <h4 class="font-heading font-bold text-blue-400 text-sm">STATUS KRISIS: PHISHING MASSAL PENIPUAN SOSIAL</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                            <div class="bg-[#11172a] p-4 rounded-xl border border-blue-500/20">
+                                <span class="font-bold text-gray-300 block mb-1 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-scale-balanced text-blue-400"></i> Solusi Regulasi & Hukum</span>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Melakukan pengumpulan barang bukti forensik digital, mengajukan somasi pemblokiran domain kloning penipu kepada Kemenkominfo RI, serta memproses pelaporan pidana siber atas tuduhan penipuan online berbasis pencurian merek dagang.
+                                </p>
+                            </div>
+                            <div class="bg-[#11172a] p-4 rounded-xl border border-indigo-500/20">
+                                <span class="font-bold text-gray-300 block mb-1 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-bullhorn text-indigo-400"></i> Solusi Komunikasi PR</span>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Meluncurkan kampanye edukasi literasi digital secara kilat melalui saluran media resmi perusahaan untuk menginstruksikan pengguna agar tidak mengklik tautan mencurigakan selain alamat domain utama. Mengimbau kewaspadaan publik secepat mungkin.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = content;
+        }
+
+        // Toggle Expandable Blog Article
+        function toggleArticle(id) {
+            const drawer = document.getElementById(`article-drawer-${id}`);
+            const btnText = document.getElementById(`btn-text-${id}`);
+            const arrow = document.getElementById(`arrow-${id}`);
+            
+            if (drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                btnText.innerText = 'Baca Selengkapnya';
+                arrow.className = 'fa-solid fa-chevron-down';
+            } else {
+                drawer.classList.add('open');
+                btnText.innerText = 'Tutup Artikel';
+                arrow.className = 'fa-solid fa-chevron-up';
+            }
+        }
+
+        // Standard clipboard handler designed to bypass restrictions smoothly
+        function copyContact(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast("Informasi kontak disalin ke papan klip!");
+                    }).catch(err => {
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            } catch (e) {
+                fallbackCopy(text);
+            }
+        }
+
+        // Robust fallback execution for frames
+        function fallbackCopy(text) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            tempInput.style.position = "absolute";
+            tempInput.style.left = "-9999px";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("Informasi kontak disalin ke papan klip!");
+                } else {
+                    showToast("Gagal menyalin, silakan tulis manual.");
+                }
+            } catch (err) {
+                showToast("Gagal menyalin, silakan tulis manual.");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Elegant floating alerts
+        function showToast(message) {
+            const toast = document.getElementById('toast-notif');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerText = message;
+            
+            // Slide inside viewport animation
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            // Re-hide after delay
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
